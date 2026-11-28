@@ -140,6 +140,26 @@ input,textarea,button{max-width:100%;font-size:16px}
 @media(max-width:480px){
 h1{font-size:clamp(40px,15vw,72px)!important}
 }</style>
+<style id="fix-project-images">
+  *:has(> img[src^="images/project"]) {
+    aspect-ratio: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+  }
+  *:has(> img[src^="images/project"])::before,
+  *:has(> img[src^="images/project"])::after {
+    display: none !important;
+  }
+  img[src^="images/project"] {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
